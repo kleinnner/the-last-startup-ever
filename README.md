@@ -24,11 +24,12 @@ This version draws every scene with the Canvas 2D API and system fonts:
 
 | File | Bytes |
 |---|---:|
-| index.html | 3,240 |
+| index.html | 3,300 |
 | deck.css | 5,653 |
-| engine.js | 11,900 |
-| scenes.js | 24,792 |
-| **Total** | **~45,600** |
+| engine.js | 12,100 |
+| scenes.js | 26,500 |
+| world.jpg | 145,000 |
+| **Total** | **~192,000** |
 
 That is 0.9% of the original: no images, no bundled libraries, no base64, no
 third-party scripts. First contentful paint is ~276 ms on the estate origin.

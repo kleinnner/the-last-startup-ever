@@ -8,6 +8,8 @@
   var BLUE = '#6ea8ff', VIOLET = '#b18cff', CORAL = '#ff9f7a';
   var FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
   var MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  var WORLD = new Image();
+  WORLD.src = 'world.jpg';
 
   function ease(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
@@ -241,24 +243,39 @@
     draw: function (ctx, e) {
       var w = e.w, h = e.h, t = e.t;
       bg(ctx, w, h, '#101a2c', 'rgba(80,200,180,.08)');
+      if (WORLD.complete && WORLD.naturalWidth) {
+        var sc = 1.05 + 0.02 * Math.sin(t * 0.18);
+        var iw = 1720 * sc, ih = 860 * sc;
+        ctx.save();
+        ctx.globalAlpha = 0.95;
+        ctx.drawImage(WORLD, (w - iw) / 2, 90 + (740 - ih) / 2, iw, ih);
+        ctx.restore();
+        var fade = ctx.createLinearGradient(0, 0, 860, 0);
+        fade.addColorStop(0, 'rgba(7,9,14,.96)');
+        fade.addColorStop(0.55, 'rgba(7,9,14,.62)');
+        fade.addColorStop(1, 'rgba(7,9,14,0)');
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, 0, 920, h);
+        var bot = ctx.createLinearGradient(0, h - 220, 0, h);
+        bot.addColorStop(0, 'rgba(7,9,14,0)');
+        bot.addColorStop(1, 'rgba(7,9,14,.92)');
+        ctx.fillStyle = bot;
+        ctx.fillRect(0, h - 220, w, 220);
+      } else {
+        for (var i = 0; i < 245; i++) {
+          var r = Math.floor(i / 25), c = i % 25;
+          var on = (Math.sin(t * 1.1 - (r + c) * 0.25) + 1) / 2;
+          ctx.beginPath();
+          ctx.arc(120 + c * 54, 380 + r * 40, 4 + on * 1.6, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(110,168,255,' + (0.12 + on * 0.55) + ')';
+          ctx.fill();
+        }
+      }
       kicker(ctx, 'The join key', 120, 120);
       text(ctx, '245 countries.', 116, 214, 64, 750, INK, 'left', -3);
-      text(ctx, '30 lanes.', 116, 288, 64, 750, 'rgba(244,247,253,.35)', 'left', -3);
-      var cols = 25, rows = 10, x0 = 120, y0 = 380, dx = 54, dy = 40;
-      for (var i = 0; i < 245; i++) {
-        var r = Math.floor(i / cols), c = i % cols;
-        var x = x0 + c * dx, y = y0 + r * dy;
-        var on = (Math.sin(t * 1.1 - (r + c) * 0.25) + 1) / 2;
-        ctx.beginPath();
-        ctx.arc(x, y, 4 + on * 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(110,168,255,' + (0.12 + on * 0.55) + ')';
-        ctx.fill();
-      }
-      for (var L = 0; L < 30; L++) {
-        var yy = 360 + L * 15;
-        line(ctx, 108, yy, 156, yy, 'rgba(177,140,255,' + (0.08 + 0.25 * (0.5 + 0.5 * Math.sin(t + L))) + ')', 1);
-      }
-      text(ctx, 'One page per country. One record per lane. No estimates.', 120, 820, 20, 400, MUT);
+      text(ctx, '30 lanes.', 116, 288, 64, 750, 'rgba(244,247,253,.45)', 'left', -3);
+      text(ctx, '13.7M place records drawn as light. One page per country.', 120, 782, 20, 400, MUT);
+      text(ctx, '30 lanes, each with its observation year and source.', 120, 812, 20, 400, MUT);
       grain(ctx, w, h, t);
     }
   };
