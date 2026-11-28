@@ -303,10 +303,14 @@
     scenes = window.DECK.scenes;
     fit();
     window.addEventListener('resize', fit);
-    chrome();
 
     var h = parseInt((location.hash || '').replace('#', ''), 10);
     if (h >= 1 && h <= scenes.length) { cur = h - 1; }
+    chrome();
+    window.addEventListener('hashchange', function () {
+      var n = parseInt((location.hash || '').replace('#', ''), 10);
+      if (n >= 1 && n <= scenes.length && n - 1 !== cur) { go(n - 1); }
+    });
     t0 = performance.now();
     requestAnimationFrame(frame);
 
