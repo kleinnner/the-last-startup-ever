@@ -211,11 +211,9 @@
       bg(ctx, w, h, '#101b2e');
       kicker(ctx, 'The surface', 120, 120);
       text(ctx, '62 doors. One key.', 116, 216, 64, 750, INK, 'left', -3);
-      var names = ['git', 'pubmed', 'patents', 'research', 'gutenberg', 'defense',
-        'encyclopedia', 'arxiv', 'space', 'legal', 'space', 'markets', 'edgar',
-        'wikidata', 'geo', 'health', 'energy', 'water', 'food', 'housing'];
-      var cols = 10, cw = 128, ch = 54, x0 = 120, y0 = 300;
-      for (var i = 0; i < 60; i++) {
+      var names = ['patents','pubmed','pmc','research','space','defense','interpol','eas','passport','git','rfc','hn','edgar','entity','arxiv','drugs','congress','markets','trademarks','trials','unvotes','insider','corpora','matrix','mdn','manifesto','verify','crosscheck','repair','rebuild','codex','dictionary','gutenberg','doi','wikidata','sanctions','geo','infra','treaty','health','education','food','water','energy','trade','labor','finance','business','tourism','migration','remittances','conflict','arms','prison','investment','connectivity','agriculture','environment','science','crime','housing','budget'];
+      var cols = 10, cw = 128, ch = 48, x0 = 120, y0 = 268;
+      for (var i = 0; i < names.length; i++) {
         var r = Math.floor(i / cols), c = i % cols;
         var x = x0 + c * (cw + 12), y = y0 + r * (ch + 12);
         var on = (Math.sin(t * 1.4 - i * 0.22) + 1) / 2;
@@ -226,7 +224,7 @@
         ctx.fill();
         ctx.strokeStyle = 'rgba(110,168,255,' + (0.08 + on * 0.25) + ')';
         ctx.stroke();
-        mono(ctx, names[i % names.length], x + 12, y + 33, 13, on > 0.6 ? INK : MUT);
+        mono(ctx, names[i], x + 10, y + 30, 12, on > 0.6 ? INK : MUT);
         ctx.restore();
       }
       text(ctx, 'Every door has a sitemap, an llms.txt and a record route.', 120, 790, 22, 400, MUT);
@@ -438,7 +436,7 @@
   ScenePax.prototype = {
     title: 'PAX',
     transition: 'wash',
-    note: 'Three model lines: PAX 17B, PAX One 27B and PAX Raison for no-HIL operations. Sovereign inference, run by the operator.',
+    note: 'Two model lines: PAX One 27B, the flagship, and PAX Raison for no-HIL operations. Sovereign inference, run by the operator.',
     draw: function (ctx, e) {
       var w = e.w, h = e.h, t = e.t;
       bg(ctx, w, h, '#1a1526', 'rgba(255,159,122,.08)');
@@ -453,12 +451,12 @@
         ctx.lineWidth = 1;
         ctx.stroke();
       }
-      for (var i = 0; i < 3; i++) {
+      for (var i = 0; i < 2; i++) {
         var a = t * (0.5 + i * 0.18) + i * 2.1;
         var rr = 90 + i * 60;
         var x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
         ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2);
-        ctx.fillStyle = [BLUE, VIOLET, CORAL][i];
+        ctx.fillStyle = [BLUE, VIOLET][i];
         ctx.fill();
       }
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 120);
@@ -466,8 +464,8 @@
       g.addColorStop(1, 'rgba(255,159,122,0)');
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(cx, cy, 120, 0, Math.PI * 2); ctx.fill();
-      text(ctx, '17B', cx - 20, cy + 8, 40, 800, '#1a1010', 'center');
-      var labels = [['PAX 17B', 'compact'], ['PAX One 27B', 'flagship'], ['PAX Raison', 'no-HIL ops']];
+      text(ctx, 'PAX', cx, cy + 12, 34, 800, '#1a1010', 'center');
+      var labels = [['PAX One 27B', 'flagship · Apache 2.0'], ['PAX Raison', 'no-HIL operations']];
       labels.forEach(function (l, i) {
         var y = 640 + i * 64;
         text(ctx, l[0], 120, y, 26, 700, INK);

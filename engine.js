@@ -13,7 +13,7 @@
   var scenes = [], notes = [];
   var cur = 0, next = -1, t0 = 0, started = 0;
   var transStart = 0, transKind = 'fade', snap = null, newSnap = null;
-  var playing = false, playTimer = null;
+  var playing = false, playTimer = null, paused = false, pausedAt = 0;
   var overview = false, help = false, showNotes = false;
   var idleTimer = null;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -121,7 +121,9 @@
   // --- loop ------------------------------------------------------------
   function frame(now) {
     if (!started) started = now;
-    var t = (now - started) / 1000;
+    var clock = paused ? pausedAt : now;
+    var sceneT = (clock - t0) / 1000;
+    if (reduced) { sceneT = 1.2; }
     var p = next >= 0 ? Math.max(0, Math.min(1, (now - transStart) / DUR)) : 1;
 
     if (next >= 0) {
@@ -138,7 +140,7 @@
         chrome();
       }
     } else {
-      try { drawScene(cur, (now - t0) / 1000); } catch (err) { console.error(err); }
+      try { drawScene(cur, sceneT); } catch (err) { console.error(err); }
     }
     requestAnimationFrame(frame);
   }
@@ -155,6 +157,8 @@
       notesEl.classList.remove('on');
     }
     document.body.classList.toggle('last', cur === scenes.length - 1);
+    var pb = document.querySelector('[data-act="play"]');
+    if (pb) { pb.textContent = playing ? 'Stop' : 'Play'; }
     if (location.hash !== '#' + (cur + 1)) {
       history.replaceState(null, '', '#' + (cur + 1));
     }
@@ -230,19 +234,37 @@
 
   function startPlay() {
     if (playing) { stopPlay(); return; }
+    paused = false;
+    go(0);
     playing = true;
     document.body.classList.add('playing');
     playTimer = setInterval(function () {
       if (cur >= scenes.length - 1) { stopPlay(); return; }
       go(cur + 1);
     }, 9000);
-    go(0);
+    chrome();
   }
 
   function stopPlay() {
     playing = false;
     document.body.classList.remove('playing');
     if (playTimer) { clearInterval(playTimer); playTimer = null; }
+    chrome();
+  }
+
+  function togglePause() {
+    if (paused) {
+      t0 = performance.now() - pausedAt;
+      paused = false;
+      document.body.classList.remove('paused');
+    } else {
+      if (next >= 0) { return; }
+      pausedAt = performance.now() - t0;
+      paused = true;
+      document.body.classList.add('paused');
+    }
+    var b = document.querySelector('[data-act="pause"]');
+    if (b) { b.textContent = paused ? 'Resume' : 'Pause'; }
   }
 
   function idle() {
@@ -263,8 +285,9 @@
     else if (k === 'o' || k === 'O') { overview ? closeOverview() : openOverview(); }
     else if (k === 'n' || k === 'N') { toggleNotes(); }
     else if (k === 'p' || k === 'P') { startPlay(); }
+    else if (k === 's' || k === 'S') { togglePause(); }
     else if (k === '?' || k === '/') { toggleHelp(); }
-    else if (k === 'Escape') { closeOverview(); if (help) toggleHelp(); }
+    else if (k === 'Escape') { stopPlay(); closeOverview(); if (help) toggleHelp(); }
     else if (k >= '1' && k <= '9') { go(parseInt(k, 10) - 1); }
   }
 
@@ -329,6 +352,7 @@
       if (a === 'full') toggleFull();
       if (a === 'help') toggleHelp();
       if (a === 'play') startPlay();
+      if (a === 'pause') togglePause();
     });
     notesEl.addEventListener('click', function (e) {
       if (e.target.closest('[data-act="notes"]')) toggleNotes();
