@@ -107,7 +107,7 @@
   SceneTitle.prototype = {
     title: 'The Last Startup Ever',
     transition: 'fade',
-    note: 'Open cold. No throat-clearing. This is the estate, the models and the ask, in thirteen scenes.',
+    note: 'Open cold. No throat-clearing. This is the estate, the models and the ask, in fourteen scenes.',
     draw: function (ctx, e) {
       var w = e.w, h = e.h, t = e.t;
       bg(ctx, w, h, '#182742', 'rgba(120,80,220,.18)');
@@ -179,7 +179,7 @@
   SceneEstate.prototype = {
     title: 'The estate',
     transition: 'wash',
-    note: 'Three hundred and eighty-four million records, read-only, each with a source and a licence. The count is measured, not projected.',
+    note: 'Four hundred and twenty-four million records across sixty-two origins, read-only, each with a source and a licence. The count is measured, not projected.',
     draw: function (ctx, e) {
       var w = e.w, h = e.h, t = e.t;
       bg(ctx, w, h, '#14243a', 'rgba(60,140,255,.10)');
@@ -188,16 +188,62 @@
       kicker(ctx, 'What we built', 120, 140);
       text(ctx, 'So we built the estate.', 116, 240, 68, 750, INK, 'left', -3);
       var p = ease(clamp(t / 2.2, 0, 1));
-      var n = 384 * p;
-      gradientText(ctx, (n < 384 ? n.toFixed(0) : '384') + 'M+', 108, 520, 220, 800, 'left');
-      text(ctx, 'records, read-only, each with a source and a citation', 120, 580, 24, 400, MUT);
+      var n = 424 * p;
+      gradientText(ctx, (n < 424 ? n.toFixed(0) : '424') + 'M', 108, 520, 220, 800, 'left');
+      text(ctx, '424,250,507 records across 62 read-only origins, each with a source and a licence', 120, 580, 22, 400, MUT);
       var stats = [['62', 'services'], ['245', 'countries'], ['30', 'lanes'], ['383', 'papers']];
       stats.forEach(function (s, i) {
         var x = 120 + i * 300;
         text(ctx, s[0], x, 730, 54, 800, INK);
         text(ctx, s[1], x, 764, 17, 500, MUT);
       });
-      mono(ctx, 'measured 2026-11-28', 120, 830, 13, DIM);
+      mono(ctx, 'measured 2026-11-29 · live row counts, not projections', 120, 830, 13, DIM);
+      grain(ctx, w, h, t);
+    }
+  };
+
+  // 3b ------------------------------------------------------------------
+  function SceneChart() {}
+  SceneChart.prototype = {
+    title: 'Records by origin',
+    transition: 'wash',
+    note: 'Nine origins, one bar each. The number is the live row count, the word after it is what one record is. Read the long bars first: Git and patents are the two the estate is built on.',
+    draw: function (ctx, e) {
+      var w = e.w, h = e.h, t = e.t;
+      bg(ctx, w, h, '#0e1a2c', 'rgba(110,168,255,.10)');
+      kicker(ctx, 'What we serve', 120, 120);
+      text(ctx, 'Records served, by origin.', 116, 210, 58, 750, INK, 'left', -3);
+      text(ctx, 'Bar length is the live row count on 2026-11-29. The word after each number is what one record is.', 120, 252, 20, 400, MUT);
+      var rows = [
+        ['Git', '100,081,302 repositories', 100.081302],
+        ['Patents', '93,406,537 patent records', 93.406537],
+        ['Defense', '47,541,105 awards', 47.541105],
+        ['PubMed', '39,984,988 citations', 39.984988],
+        ['Codex', '34,449,765 documents', 34.449765],
+        ['EDGAR', '17,694,076 filings', 17.694076],
+        ['Research', '17,069,235 papers', 17.069235],
+        ['Books', '15,833,390 volumes', 15.833390],
+        ['Geo', '13,731,715 places', 13.731715]
+      ];
+      var x0 = 470, x1 = 1060, top = 322, gap = 50, max = 100;
+      var base = top + rows.length * gap;
+      [0, 25, 50, 75, 100].forEach(function (v) {
+        var x = x0 + (x1 - x0) * v / max;
+        line(ctx, x, top - 22, x, base - 18, v ? 'rgba(147,160,181,.13)' : 'rgba(147,160,181,.38)', 1);
+        mono(ctx, v === 0 ? '0' : v + 'M', x, base + 28, 12, DIM, 'center');
+      });
+      var p = ease(clamp((t - 0.25) / 1.7, 0, 1));
+      rows.forEach(function (r, i) {
+        var y = top + i * gap;
+        text(ctx, r[0], 412, y + 19, 20, 600, INK, 'right');
+        var bw = Math.max(2, (r[2] / max) * (x1 - x0) * p);
+        roundRect(ctx, x0, y, bw, 26, 6);
+        ctx.fillStyle = i < 4 ? BLUE : 'rgba(110,168,255,.42)';
+        ctx.fill();
+        text(ctx, r[1], x0 + bw + 16, y + 20, 17, 600, i < 4 ? INK : MUT);
+      });
+      text(ctx, 'Every bar is one read-only origin with its own sitemap, llms.txt and record route.', 120, 858, 20, 400, MUT);
+      mono(ctx, '62 origins · 424,250,507 records · measured 2026-11-29', 120, 884, 13, DIM);
       grain(ctx, w, h, t);
     }
   };
@@ -527,22 +573,18 @@
   SceneAsk.prototype = {
     title: 'The ask',
     transition: 'slam',
-    note: 'Ten million for ten percent at a hundred million post. Eight million first close, two million strategic. Use of funds is a plan, not a promise.',
+    note: 'Five million for ten percent at fifty million post. That closes now. The ten million at a hundred million post is the next tier, and it only opens when the ex-frontier hires sign.',
     draw: function (ctx, e) {
       var w = e.w, h = e.h, t = e.t;
       bg(ctx, w, h, '#101a2a', 'rgba(60,120,255,.12)');
       kicker(ctx, 'The round', 120, 120);
       text(ctx, 'The ask.', 116, 214, 72, 750, INK, 'left', -4);
       var p = ease(clamp(t / 1.4, 0, 1));
-      gradientText(ctx, '$10M', 108, 400, 150, 800, 'left');
-      text(ctx, 'for 10%', 120, 460, 40, 700, INK);
-      text(ctx, 'at $100M post — $90M pre', 120, 510, 24, 400, MUT);
-      var terms = [['$8M', 'first close · 8%'], ['$2M', 'strategic · 2%']];
-      terms.forEach(function (x, i) {
-        var y = 590 + i * 70;
-        text(ctx, x[0], 120, y, 32, 700, INK);
-        mono(ctx, x[1], 260, y, 14, MUT);
-      });
+      gradientText(ctx, '$5M', 108, 390, 150, 800, 'left');
+      text(ctx, 'for 10% at $50M post', 120, 448, 40, 700, INK);
+      text(ctx, '— $45M pre. This is the round that closes now.', 120, 492, 22, 400, MUT);
+      text(ctx, '$10M for 10% at $100M post', 120, 556, 24, 700, INK);
+      text(ctx, 'activates when the ex-frontier hires sign.', 120, 590, 20, 400, MUT);
       var uses = [['Ingest', 0.4], ['Serving', 0.25], ['Models', 0.2], ['Go-to-market', 0.15]];
       uses.forEach(function (u, i) {
         var y = 340 + i * 74;
@@ -590,7 +632,7 @@
 
   window.DECK = {
     scenes: [
-      new SceneTitle(), new SceneRented(), new SceneEstate(), new SceneDoors(),
+      new SceneTitle(), new SceneRented(), new SceneEstate(), new SceneChart(), new SceneDoors(),
       new SceneCountries(), new SceneGit(), new SceneRecord(), new ScenePapers(),
       new SceneSecurity(), new ScenePax(), new ScenePress(), new SceneAsk(),
       new SceneAZ()

@@ -1,5 +1,5 @@
 /* The Last Startup Ever — deck engine.
- * Full-window canvas, 13 scenes, named transitions, presenter notes, overview.
+ * Full-window canvas, 14 scenes, named transitions, presenter notes, overview.
  * No dependencies. ~14 KB. Apache-2.0, Anticloud FZ LLE.
  */
 (function () {
