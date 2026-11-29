@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Last Startup Ever — GO-V · Anticloud</title>
+<meta name="description" content="Fourteen scenes on a public data estate, three model lines, 383 papers and the ask. A full-window presentation, no dependencies.">
+<link rel="canonical" href="https://go-v.org/last/">
+<meta property="og:title" content="The Last Startup Ever">
+<meta property="og:description" content="A public data estate, three model lines, 383 papers, and the ask. Fourteen scenes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://go-v.org/last/">
+<meta property="og:image" content="https://go-v.org/share.png">
+<meta name="theme-color" content="#07090e">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="The Last Startup Ever, a 13-scene presentation"></canvas>
+
+<div id="ui">
+  <div id="bar"><div id="prog"></div></div>
+
+  <div id="hud">
+    <div class="left">
+      <span id="idx" class="mono">01 / 14</span>
+      <span id="title" class="ttl">The Last Startup Ever</span>
+    </div>
+    <div class="right">
+      <button type="button" data-act="play" title="Play / stop (P)">Play</button>
+      <button type="button" data-act="pause" title="Pause animations (S)">Pause</button>
+      <button type="button" data-act="over" title="Overview (O)">Grid</button>
+      <button type="button" data-act="notes" title="Notes (N)">Notes</button>
+      <button type="button" data-act="full" title="Fullscreen (F)">Full</button>
+      <button type="button" data-act="help" title="Help (?)">?</button>
+    </div>
+  </div>
+
+  <div id="arrows">
+    <button type="button" data-act="prev" aria-label="Previous scene">←</button>
+    <button type="button" data-act="next" aria-label="Next scene">→</button>
+  </div>
+
+  <a id="cta" href="https://go-v.org/intro/?play=1" target="_blank" rel="noopener">
+    Open the alphabet in a new window ↗
+  </a>
+
+  <div id="notes" role="region" aria-label="Presenter notes">
+    <p id="notesText"></p>
+    <span class="mono">N to hide</span>
+  </div>
+</div>
+
+<div id="overview" role="dialog" aria-label="Scene overview"></div>
+
+<div id="help" role="dialog" aria-label="Keyboard help">
+  <div class="sheet">
+    <h2>Keys</h2>
+    <table>
+      <tr><td><kbd>→</kbd> <kbd>space</kbd></td><td>Next scene</td></tr>
+      <tr><td><kbd>←</kbd></td><td>Previous scene</td></tr>
+      <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First / last</td></tr>
+      <tr><td><kbd>1</kbd>–<kbd>9</kbd></td><td>Jump</td></tr>
+      <tr><td><kbd>O</kbd></td><td>Overview grid</td></tr>
+      <tr><td><kbd>N</kbd></td><td>Presenter notes</td></tr>
+      <tr><td><kbd>P</kbd></td><td>Play / stop</td></tr>
+      <tr><td><kbd>S</kbd></td><td>Pause / resume animations</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Stop and close panels</td></tr>
+      <tr><td><kbd>F</kbd></td><td>Fullscreen</td></tr>
+      <tr><td><kbd>?</kbd></td><td>This panel</td></tr>
+    </table>
+    <p class="mono">Click left/right thirds to move. Swipe on touch.</p>
+  </div>
+</div>
+
+<footer id="foot">
+  <span>Anticloud FZ LLE · Dubai</span>
+  <span class="mono">go-v.org/last · no dependencies · 14 scenes</span>
+</footer>
+
+<script src="scenes.js?v=20261129b"></script>
+<script src="engine.js?v=20261129b"></script>
+</body>
+</html>
