@@ -1,10 +1,12 @@
 # The Last Startup Ever
 
-A thirteen-scene presentation of the GO-V public data estate, the PAX model
+A fourteen-scene presentation of the GO-V public data estate, the PAX model
 lines and the ask. Full-window canvas, keyboard and touch navigation, named
 transitions, presenter notes and an overview grid.
 
-- Live: https://go-v.org/last/ (also https://e01.org/last/ and https://encyclopegia.org/last/)
+- Live: https://go-v.org/last/ — every estate host also serves it at `/last/`
+  (e01.org, encyclopegia.org, quallia.org, all 62 corpus hosts, all country portals)
+- The earlier three.js cut is kept at /last/cinematic/
 - GitHub Pages: https://kleinnner.github.io/the-last-startup-ever/
 - Controls: `→`/space next, `←` prev, `Home`/`End`, `1–9` jump, `O` overview,
   `N` notes, `P` play, `F` fullscreen, `?` help. Click left/right thirds, swipe
@@ -27,9 +29,9 @@ This version draws every scene with the Canvas 2D API and system fonts:
 | index.html | 3,300 |
 | deck.css | 5,653 |
 | engine.js | 12,100 |
-| scenes.js | 26,500 |
+| scenes.js | 28,300 |
 | world.jpg | 145,000 |
-| **Total** | **~192,000** |
+| **Total** | **~194,000** |
 
 That is 0.9% of the original: no images, no bundled libraries, no base64, no
 third-party scripts. First contentful paint is ~276 ms on the estate origin.
@@ -39,7 +41,7 @@ third-party scripts. First contentful paint is ~276 ms on the estate origin.
 - `index.html` — shell, chrome, notes, overview, help.
 - `deck.css` — typography and chrome.
 - `engine.js` — canvas renderer, transition compositor, input, overview, notes.
-- `scenes.js` — thirteen procedural scenes.
+- `scenes.js` — fourteen procedural scenes, including the per-origin bar chart.
 
 ## Licence
 
